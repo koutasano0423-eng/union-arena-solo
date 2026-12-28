@@ -1,0 +1,589 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #2563eb;
+  --dark-blue: #1d4ed8;
+  --green: #16a34a;
+  --red: #dc2626;
+  --purple: #7c3aed;
+  --gray: #64748b;
+  --border: #cbd5e1;
+  --background: #f1f5f9;
+  --text: #1e293b;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+body {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  background: var(--blue);
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text);
+  font-size: 16px;
+}
+
+textarea {
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.secondary-button {
+  background: #475569;
+}
+
+.danger-button {
+  background: var(--red);
+}
+
+.rotate-button {
+  background: var(--purple);
+}
+
+.full-button {
+  width: 100%;
+}
+
+/* ヘッダー */
+
+.app-header {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 64px;
+  padding:
+    max(10px, env(safe-area-inset-top))
+    14px
+    10px;
+  background: var(--dark-blue);
+  color: #ffffff;
+  box-shadow: 0 2px 8px #00000030;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.app-header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+
+/* メイン */
+
+.game-container {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 12px;
+}
+
+.game-info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.game-info div {
+  padding: 8px 3px;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 1px 4px #00000018;
+}
+
+.game-info span,
+.game-info strong {
+  display: block;
+}
+
+.game-info span {
+  color: var(--gray);
+  font-size: 10px;
+}
+
+.game-info strong {
+  margin-top: 3px;
+  font-size: 19px;
+}
+
+.game-actions {
+  position: sticky;
+  z-index: 4;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 7px;
+  margin: 0 -12px 15px;
+  padding: 8px 12px;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  background: #f1f5f9ee;
+  backdrop-filter: blur(8px);
+}
+
+.game-actions button {
+  min-height: 48px;
+  padding: 5px 3px;
+  font-size: 12px;
+}
+
+/* カードエリア */
+
+.board-section {
+  margin-bottom: 18px;
+}
+
+.board-section h2 {
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.card-area {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 145px;
+  padding: 10px;
+  overflow-x: auto;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  background: #e2e8f0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.empty-area {
+  justify-content: center;
+  color: var(--gray);
+  font-size: 12px;
+}
+
+/* ゲームカード */
+
+.game-card {
+  position: relative;
+  flex: 0 0 94px;
+  width: 94px;
+  height: 132px;
+  min-height: 132px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid #94a3b8;
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--text);
+  box-shadow: 0 2px 5px #00000030;
+}
+
+.game-card img,
+.card-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  background: #cbd5e1;
+  color: #475569;
+  font-size: 11px;
+  text-align: center;
+}
+
+.game-card-name {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 5px 4px;
+  overflow: hidden;
+  color: #ffffff;
+  background: #000000aa;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-card.long-pressing {
+  transform: scale(0.93);
+  opacity: 0.7;
+}
+
+/* 横向きカード */
+
+.game-card.rotated-card {
+  flex-basis: 132px;
+  width: 132px;
+  height: 94px;
+  min-height: 94px;
+}
+
+.game-card.rotated-card img,
+.game-card.rotated-card .card-placeholder {
+  width: 132px;
+  height: 94px;
+}
+
+/* モーダル */
+
+.modal {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #00000088;
+}
+
+.modal-content,
+.detail-content {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  max-height: 94vh;
+  overflow-y: auto;
+  padding: 18px 14px;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  border-radius: 16px 16px 0 0;
+  background: #ffffff;
+}
+
+.detail-content {
+  max-width: 430px;
+}
+
+.close-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  background: #e2e8f0;
+  color: var(--text);
+  font-size: 24px;
+}
+
+.modal-content h2 {
+  margin: 0 0 15px;
+  font-size: 20px;
+}
+
+/* デッキ編集 */
+
+.deck-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #eff6ff;
+  font-size: 13px;
+}
+
+.register-box {
+  display: grid;
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.register-box h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.register-box label {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.section-title {
+  margin: 18px 0 8px;
+  font-size: 15px;
+}
+
+.registered-card-list,
+.deck-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.registered-card-row,
+.deck-card-row {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.mini-image,
+.mini-placeholder {
+  width: 44px;
+  height: 62px;
+  border-radius: 7px;
+  object-fit: cover;
+  background: #cbd5e1;
+}
+
+.mini-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  color: #475569;
+  font-size: 10px;
+  text-align: center;
+}
+
+.card-info {
+  min-width: 0;
+}
+
+.card-info strong,
+.card-info small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-info strong {
+  font-size: 13px;
+}
+
+.card-info small {
+  margin-top: 3px;
+  color: var(--gray);
+  font-size: 10px;
+}
+
+.card-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-controls button {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 7px;
+}
+
+.quantity {
+  min-width: 22px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.registered-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.registered-controls button {
+  min-height: 30px;
+  padding: 3px 6px;
+  font-size: 10px;
+}
+
+.deck-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* 詳細画面 */
+
+.detail-image-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 290px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e2e8f0;
+  color: var(--gray);
+}
+
+.detail-image-area img {
+  display: block;
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+}
+
+.detail-text {
+  padding: 12px 3px 3px;
+}
+
+.detail-text h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.detail-text p {
+  margin: 8px 0;
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.detail-card-text {
+  padding: 9px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.detail-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 15px 0 10px;
+}
+
+.detail-actions button:nth-child(2) {
+  background: var(--green);
+}
+
+.detail-actions button:nth-child(3) {
+  background: var(--red);
+}
+
+.message {
+  position: fixed;
+  z-index: 20;
+  right: 12px;
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  left: 12px;
+  max-width: 500px;
+  margin: auto;
+  padding: 12px;
+  border-radius: 9px;
+  background: #0f172a;
+  color: #ffffff;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* 横画面・PC */
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .app-header {
+    min-height: 52px;
+  }
+
+  .app-header p {
+    display: none;
+  }
+
+  .game-actions {
+    position: static;
+    margin-bottom: 10px;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .game-container {
+    padding: 20px;
+  }
+
+  .game-actions {
+    position: static;
+    margin: 0 0 18px;
+    padding: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .card-area {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .modal {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .modal-content,
+  .detail-content {
+    border-radius: 14px;
+  }
+
+  .detail-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
