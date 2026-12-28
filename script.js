@@ -127,7 +127,7 @@ function bindEvents() {
     toggleDetailRotation
   );
 
-  $("deckModal").addEventListener((event) => {
+  $("deckModal").addEventListener("click",(event) => {
     if (event.target === $("deckModal")) {
       closeDeckModal();
     }
