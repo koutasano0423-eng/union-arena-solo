@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#1d4ed8">
+  <title>カード一人回しアプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div>
+    <h1>カード一人回し</h1>
+    <p id="statusText">デッキを作成してください</p>
+  </div>
+
+  <div class="header-buttons">
+    <button id="editDeckButton" class="secondary-button">
+      デッキ編集
+    </button>
+  </div>
+</header>
+
+<main class="game-container">
+
+  <section class="game-info">
+    <div>
+      <span>山札</span>
+      <strong id="deckCount">0</strong>
+    </div>
+
+    <div>
+      <span>手札</span>
+      <strong id="handCount">0</strong>
+    </div>
+
+    <div>
+      <span>場</span>
+      <strong id="fieldCount">0</strong>
+    </div>
+
+    <div>
+      <span>捨て札</span>
+      <strong id="trashCount">0</strong>
+    </div>
+  </section>
+
+  <section class="game-actions">
+    <button id="startGameButton">
+      デッキで開始
+    </button>
+
+    <button id="drawButton">
+      1枚ドロー
+    </button>
+
+    <button id="endTurnButton">
+      ターン終了
+    </button>
+  </section>
+
+  <section class="board-section">
+    <h2>手札</h2>
+    <div id="handArea" class="card-area empty-area">
+      手札はありません
+    </div>
+  </section>
+
+  <section class="board-section">
+    <h2>場</h2>
+    <div id="fieldArea" class="card-area empty-area">
+      場にカードはありません
+    </div>
+  </section>
+
+  <section class="board-section">
+    <h2>捨て札</h2>
+    <div id="trashArea" class="card-area empty-area">
+      捨て札はありません
+    </div>
+  </section>
+
+</main>
+
+<!-- デッキ編集モーダル -->
+<div id="deckModal" class="modal hidden">
+  <div class="modal-content">
+    <button
+      id="closeDeckModalButton"
+      class="close-button"
+      type="button"
+    >
+      ×
+    </button>
+
+    <h2>デッキ編集</h2>
+
+    <div class="deck-summary">
+      <span>デッキ枚数：<strong id="deckTotal">0</strong> / 50</span>
+      <span id="deckMessage"></span>
+    </div>
+
+    <section class="register-box">
+      <h3>カード登録</h3>
+
+      <label for="cardNumberInput">カード番号</label>
+      <input
+        id="cardNumberInput"
+        type="text"
+        placeholder="例：UA01BT-001"
+      >
+
+      <label for="cardNameInput">カード名</label>
+      <input
+        id="cardNameInput"
+        type="text"
+        placeholder="カード名"
+      >
+
+      <label for="cardTextInput">カードテキスト</label>
+      <textarea
+        id="cardTextInput"
+        rows="5"
+        placeholder="カードテキストを入力"
+      ></textarea>
+
+      <label for="cardImageInput">カード画像</label>
+      <input
+        id="cardImageInput"
+        type="file"
+        accept="image/*"
+      >
+
+      <button id="registerCardButton" type="button">
+        カードを登録
+      </button>
+    </section>
+
+    <h3 class="section-title">登録カード</h3>
+    <div id="registeredCardList" class="registered-card-list"></div>
+
+    <h3 class="section-title">デッキ内容</h3>
+    <div id="deckEditor" class="deck-editor"></div>
+
+    <div class="deck-actions">
+      <button id="saveDeckButton" type="button">
+        デッキを保存
+      </button>
+
+      <button
+        id="clearDeckButton"
+        class="danger-button"
+        type="button"
+      >
+        デッキ枚数を0にする
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- カード詳細モーダル -->
+<div
+  id="detailModal"
+  class="modal hidden"
+  aria-hidden="true"
+>
+  <div class="detail-content">
+    <button
+      id="closeDetailButton"
+      class="close-button"
+      type="button"
+    >
+      ×
+    </button>
+
+    <div id="detailImageArea" class="detail-image-area">
+      画像なし
+    </div>
+
+    <div class="detail-text">
+      <h2 id="detailName">カード名</h2>
+
+      <p>
+        カード番号：
+        <strong id="detailNumber">---</strong>
+      </p>
+
+      <p class="detail-card-text">
+        <span>カードテキスト</span>
+        <br>
+        <span id="detailText">---</span>
+      </p>
+
+      <p>
+        現在の場所：
+        <strong id="detailArea">---</strong>
+      </p>
+
+      <p>
+        登場時の向き：
+        <strong id="detailOrientation">---</strong>
+      </p>
+    </div>
+
+    <div class="detail-actions">
+      <button id="detailToHandButton" type="button">
+        手札へ
+      </button>
+
+      <button id="detailToFieldButton" type="button">
+        場に出す
+      </button>
+
+      <button id="detailToTrashButton" type="button">
+        捨て札へ
+      </button>
+
+      <button
+        id="detailRotateButton"
+        class="rotate-button"
+        type="button"
+      >
+        向きを変更
+      </button>
+    </div>
+
+    <button
+      id="detailCloseButton"
+      class="secondary-button full-button"
+      type="button"
+    >
+      閉じる
+    </button>
+  </div>
+</div>
+
+<div id="message" class="message hidden"></div>
+
+<script src="script.js"></script>
+</body>
